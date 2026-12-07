@@ -1,0 +1,7 @@
+{'mode': 'local', 'rep': 0, 'K': 10000, 'rate_Bps': 0, 'expected_keys_on_victim': 5244, 'load_s': 2.1, 't_keys_s': 2.54, 't_healthy_s': 2.56, 'fg_p99_baseline_ms': 5.32, 'fg_p99_rebuild_ms': 5.31, 'fg_ops_rebuild': 1674, 'repair_MB_total': 9.35, 'note': "single machine: all nodes share CPU/disk; loopback 'network'"}
+wrote /workspace/Phoenix/results/eval/x5_rebuild_local.csv (1 rows)
+{'mode': 'local', 'rep': 0, 'K': 10000, 'rate_Bps': 2000000, 'expected_keys_on_victim': 5244, 'load_s': 2.0, 't_keys_s': 3.31, 't_healthy_s': 3.33, 'fg_p99_baseline_ms': 5.86, 'fg_p99_rebuild_ms': 5.96, 'fg_ops_rebuild': 2146, 'repair_MB_total': 9.37, 'note': "single machine: all nodes share CPU/disk; loopback 'network'"}
+wrote /workspace/Phoenix/results/eval/x5_rebuild_local.csv (2 rows)
+{'mode': 'local', 'rep': 0, 'K': 30000, 'rate_Bps': 0, 'expected_keys_on_victim': 15899, 'load_s': 7.1, 't_keys_s': 3.88, 't_healthy_s': 3.93, 'fg_p99_baseline_ms': 13.51, 'fg_p99_rebuild_ms': 10.63, 'fg_ops_rebuild': 2468, 'repair_MB_total': 23.02, 'note': "single machine: all nodes share CPU/disk; loopback 'network'"}
+wrote /workspace/Phoenix/results/eval/x5_rebuild_local.csv (3 rows)
+{'mode': 'local', 'rep': 0, 'K': 30000, 'rate_Bps': 2000000, 'expected_keys_on_victim': 15899, 'load_s': 6.3, 't_keys_s': 7.0, 't_healthy_s': 7.07, 'fg_p99_baseline_ms': 12.18, 'fg_p99_rebuild_ms': 9.59, 'fg_ops_rebuild': 4474, 'repair_MB_total': 23.27, 'note': "single machine: all nodes share CPU/disk; loopback 'network'"}

@@ -1,0 +1,24 @@
+{'K': 50000, 'divergent': 10, 'depth': 6, 'ranges': 74, 'keys_exchanged': 10, 'merkle_bytes': 26975, 'naive_bytes': 1595976, 'merkle_s': 0.2178, 'naive_s': 0.0937, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 100, 'depth': 6, 'ranges': 74, 'keys_exchanged': 100, 'merkle_bytes': 158966, 'naive_bytes': 1613199, 'merkle_s': 0.1915, 'naive_s': 0.1014, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 1000, 'depth': 6, 'ranges': 74, 'keys_exchanged': 1000, 'merkle_bytes': 1003605, 'naive_bytes': 1785486, 'merkle_s': 0.2543, 'naive_s': 0.1172, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 10000, 'depth': 6, 'ranges': 74, 'keys_exchanged': 10000, 'merkle_bytes': 5461277, 'naive_bytes': 3508434, 'merkle_s': 0.6646, 'naive_s': 0.3281, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 50000, 'depth': 6, 'ranges': 74, 'keys_exchanged': 50000, 'merkle_bytes': 20563150, 'naive_bytes': 11165970, 'merkle_s': 2.4224, 'naive_s': 1.261, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 10, 'depth': 8, 'ranges': 74, 'keys_exchanged': 10, 'merkle_bytes': 25786, 'naive_bytes': 1595976, 'merkle_s': 0.1918, 'naive_s': 0.0906, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 100, 'depth': 8, 'ranges': 74, 'keys_exchanged': 100, 'merkle_bytes': 134842, 'naive_bytes': 1613199, 'merkle_s': 0.245, 'naive_s': 0.0798, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 1000, 'depth': 8, 'ranges': 74, 'keys_exchanged': 1000, 'merkle_bytes': 780417, 'naive_bytes': 1785486, 'merkle_s': 0.3386, 'naive_s': 0.2068, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 10000, 'depth': 8, 'ranges': 74, 'keys_exchanged': 10000, 'merkle_bytes': 5395014, 'naive_bytes': 3508434, 'merkle_s': 0.8467, 'naive_s': 0.3596, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 50000, 'depth': 8, 'ranges': 74, 'keys_exchanged': 50000, 'merkle_bytes': 21166749, 'naive_bytes': 11165970, 'merkle_s': 2.5179, 'naive_s': 1.3215, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 10, 'depth': 10, 'ranges': 74, 'keys_exchanged': 10, 'merkle_bytes': 27918, 'naive_bytes': 1595976, 'merkle_s': 0.2582, 'naive_s': 0.1047, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 100, 'depth': 10, 'ranges': 74, 'keys_exchanged': 100, 'merkle_bytes': 143846, 'naive_bytes': 1613199, 'merkle_s': 0.3558, 'naive_s': 0.1073, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 1000, 'depth': 10, 'ranges': 74, 'keys_exchanged': 1000, 'merkle_bytes': 789549, 'naive_bytes': 1785486, 'merkle_s': 0.5321, 'naive_s': 0.1356, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 10000, 'depth': 10, 'ranges': 74, 'keys_exchanged': 10000, 'merkle_bytes': 5662780, 'naive_bytes': 3508434, 'merkle_s': 1.0735, 'naive_s': 0.3599, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 50000, 'depth': 10, 'ranges': 74, 'keys_exchanged': 50000, 'merkle_bytes': 22923610, 'naive_bytes': 11165970, 'merkle_s': 2.8456, 'naive_s': 1.3054, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 10, 'depth': 12, 'ranges': 74, 'keys_exchanged': 10, 'merkle_bytes': 30764, 'naive_bytes': 1595976, 'merkle_s': 0.4178, 'naive_s': 0.0979, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 100, 'depth': 12, 'ranges': 74, 'keys_exchanged': 100, 'merkle_bytes': 160642, 'naive_bytes': 1613199, 'merkle_s': 0.4334, 'naive_s': 0.1169, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 1000, 'depth': 12, 'ranges': 74, 'keys_exchanged': 1000, 'merkle_bytes': 873131, 'naive_bytes': 1785486, 'merkle_s': 0.6709, 'naive_s': 0.129, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 10000, 'depth': 12, 'ranges': 74, 'keys_exchanged': 10000, 'merkle_bytes': 6384936, 'naive_bytes': 3508434, 'merkle_s': 1.2776, 'naive_s': 0.3378, 'mode': 'sim', 'rep': 0}
+{'K': 50000, 'divergent': 50000, 'depth': 12, 'ranges': 74, 'keys_exchanged': 50000, 'merkle_bytes': 26347316, 'naive_bytes': 11165970, 'merkle_s': 3.1584, 'naive_s': 1.3024, 'mode': 'sim', 'rep': 0}
+{'K': 10000, 'divergent': 100, 'depth': 10, 'ranges': 74, 'keys_exchanged': 100, 'merkle_bytes': 145415, 'naive_bytes': 332936, 'merkle_s': 0.1115, 'naive_s': 0.0213, 'mode': 'sim', 'rep': 0, 'series': 'vs_K'}
+{'K': 30000, 'divergent': 100, 'depth': 10, 'ranges': 74, 'keys_exchanged': 100, 'merkle_bytes': 144115, 'naive_bytes': 973151, 'merkle_s': 0.257, 'naive_s': 0.0587, 'mode': 'sim', 'rep': 0, 'series': 'vs_K'}
+{'K': 50000, 'divergent': 100, 'depth': 10, 'ranges': 74, 'keys_exchanged': 100, 'merkle_bytes': 143846, 'naive_bytes': 1613199, 'merkle_s': 0.3537, 'naive_s': 0.1006, 'mode': 'sim', 'rep': 0, 'series': 'vs_K'}
+wrote /workspace/Phoenix/results/eval/x4_part4.csv (23 rows)

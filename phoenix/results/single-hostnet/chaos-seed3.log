@@ -1,0 +1,16 @@
+2026-11-10T07:33:11.983Z seed=3 chaos_start duration=90s partition=api lossy=api project=phoenix-hostnet
+2026-11-10T07:33:17.001Z seed=3 kill n5
+2026-11-10T07:33:24.064Z seed=3 kill n4
+2026-11-10T07:33:29.128Z seed=3 start n5
+2026-11-10T07:33:36.248Z seed=3 kill n3
+2026-11-10T07:33:45.313Z seed=3 start n3
+2026-11-10T07:33:55.415Z seed=3 kill n3
+2026-11-10T07:34:04.479Z seed=3 partition A|B
+2026-11-10T07:34:14.539Z seed=3 start n3
+2026-11-10T07:34:18.643Z seed=3 heal_partition A|B
+2026-11-10T07:34:18.706Z seed=3 kill n3
+2026-11-10T07:34:29.768Z seed=3 partition A|B
+2026-11-10T07:34:39.825Z seed=3 heal_partition A|B
+2026-11-10T07:34:43.886Z seed=3 start n3
+2026-11-10T07:34:43.990Z seed=3 start n4
+2026-11-10T07:34:44.075Z seed=3 quiet all faults healed; run the healing checker now

@@ -1,0 +1,6 @@
+run=deployment  ops=3825  acked_puts=702  deletes=51
+availability: zoneA reads 100.00% writes 100.00% | zoneB reads 98.10% writes 98.08%
+time_to_heal=0.7s  repair_bytes: hints=39.0kB readrepair=20.9kB merkle=0.3MB rereplication=0.1MB handoff=0.1MB
+C1 lost_writes=0  C2 silent_drops=0  C3 diverged_keys=0  C4 underreplicated=0 orphan_copies=0
+C5 single_zone_keys=0  C6 resurrected=0  C8 time_to_heal<=60s: yes
+RESULT: PASS

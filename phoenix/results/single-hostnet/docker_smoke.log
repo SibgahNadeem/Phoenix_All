@@ -1,0 +1,99 @@
+2026-11-10T07:30:23.806Z up 6 nodes + dashboard
+ Volume "phoenix-hostnet_n1-data"  Creating
+ Volume "phoenix-hostnet_n1-data"  Created
+ Volume "phoenix-hostnet_n2-data"  Creating
+ Volume "phoenix-hostnet_n2-data"  Created
+ Volume "phoenix-hostnet_n4-data"  Creating
+ Volume "phoenix-hostnet_n4-data"  Created
+ Volume "phoenix-hostnet_n6-data"  Creating
+ Volume "phoenix-hostnet_n6-data"  Created
+ Volume "phoenix-hostnet_n3-data"  Creating
+ Volume "phoenix-hostnet_n3-data"  Created
+ Volume "phoenix-hostnet_n5-data"  Creating
+ Volume "phoenix-hostnet_n5-data"  Created
+ Container phoenix-hostnet-dashboard-1  Creating
+ Container phoenix-hostnet-n5-1  Creating
+ Container phoenix-hostnet-n4-1  Creating
+ Container phoenix-hostnet-n1-1  Creating
+ Container phoenix-hostnet-n2-1  Creating
+ Container phoenix-hostnet-n3-1  Creating
+ Container phoenix-hostnet-n6-1  Creating
+ Container phoenix-hostnet-dashboard-1  Created
+ Container phoenix-hostnet-n2-1  Created
+ Container phoenix-hostnet-n3-1  Created
+ Container phoenix-hostnet-n5-1  Created
+ Container phoenix-hostnet-n1-1  Created
+ Container phoenix-hostnet-n4-1  Created
+ Container phoenix-hostnet-n6-1  Created
+ Container phoenix-hostnet-n1-1  Starting
+ Container phoenix-hostnet-n4-1  Starting
+ Container phoenix-hostnet-n3-1  Starting
+ Container phoenix-hostnet-n5-1  Starting
+ Container phoenix-hostnet-n2-1  Starting
+ Container phoenix-hostnet-n6-1  Starting
+ Container phoenix-hostnet-dashboard-1  Starting
+ Container phoenix-hostnet-n1-1  Started
+ Container phoenix-hostnet-n2-1  Started
+ Container phoenix-hostnet-n5-1  Started
+ Container phoenix-hostnet-dashboard-1  Started
+ Container phoenix-hostnet-n6-1  Started
+ Container phoenix-hostnet-n3-1  Started
+ Container phoenix-hostnet-n4-1  Started
+2026-11-10T07:30:25.046Z gossip: n1 sees 6 ALIVE members
+{"status":"ok","context":"eyJuMS45MzUxZDQiOjF9"}
+{"status":"ok","siblings":[{"value":{"hello":"phoenix"},"vclock":{"n1.9351d4":1},"deleted":false,"crdt":null}],"context":"eyJuMS45MzUxZDQiOjF9"}
+2026-11-10T07:30:33.068Z kill n2
+2026-11-10T07:30:41.123Z start n2
+2026-11-10T07:30:47.230Z wipe n5
+t=  45.0s ops(last 5s)=0 ok=0
+availability: {"A:reads": [1.0, 506], "A:writes": [1.0, 125], "B:reads": [1.0, 427], "B:writes": [1.0, 127]}
+history written to /results/history.jsonl (t_stop=1794295870.760)
+2026-11-10T07:31:10.827Z quiet checker
+run=deployment  ops=1185  acked_puts=234  deletes=18
+availability: zoneA reads 100.00% writes 100.00% | zoneB reads 100.00% writes 100.00%
+time_to_heal=0.7s  repair_bytes: hints=2.6kB readrepair=2.6kB merkle=24.3kB rereplication=0.0kB handoff=0.0kB
+C1 lost_writes=0  C2 silent_drops=0  C3 diverged_keys=0  C4 underreplicated=0 orphan_copies=0
+C5 single_zone_keys=0  C6 resurrected=0  C8 time_to_heal<=60s: yes
+RESULT: PASS
+2026-11-10T07:31:26.549Z keys on wiped node n5: 28
+ Container phoenix-hostnet-dashboard-1  Stopping
+ Container phoenix-hostnet-n2-1  Stopping
+ Container phoenix-hostnet-n4-1  Stopping
+ Container phoenix-hostnet-n5-1  Stopping
+ Container phoenix-hostnet-n1-1  Stopping
+ Container phoenix-hostnet-n6-1  Stopping
+ Container phoenix-hostnet-n3-1  Stopping
+ Container phoenix-hostnet-n2-1  Stopped
+ Container phoenix-hostnet-n2-1  Removing
+ Container phoenix-hostnet-n6-1  Stopped
+ Container phoenix-hostnet-n6-1  Removing
+ Container phoenix-hostnet-n5-1  Stopped
+ Container phoenix-hostnet-n5-1  Removing
+ Container phoenix-hostnet-n4-1  Stopped
+ Container phoenix-hostnet-n4-1  Removing
+ Container phoenix-hostnet-n2-1  Removed
+ Container phoenix-hostnet-n3-1  Stopped
+ Container phoenix-hostnet-n3-1  Removing
+ Container phoenix-hostnet-n1-1  Stopped
+ Container phoenix-hostnet-n1-1  Removing
+ Container phoenix-hostnet-n6-1  Removed
+ Container phoenix-hostnet-n5-1  Removed
+ Container phoenix-hostnet-n3-1  Removed
+ Container phoenix-hostnet-n4-1  Removed
+ Container phoenix-hostnet-n1-1  Removed
+ Container phoenix-hostnet-dashboard-1  Stopped
+ Container phoenix-hostnet-dashboard-1  Removing
+ Container phoenix-hostnet-dashboard-1  Removed
+ Volume phoenix-hostnet_n2-data  Removing
+ Volume phoenix-hostnet_n3-data  Removing
+ Volume phoenix-hostnet_n1-data  Removing
+ Volume phoenix-hostnet_n4-data  Removing
+ Volume phoenix-hostnet_n6-data  Removing
+ Volume phoenix-hostnet_n5-data  Removing
+ Volume phoenix-hostnet_n3-data  Removed
+ Volume phoenix-hostnet_n6-data  Removed
+ Volume phoenix-hostnet_n2-data  Removed
+ Volume phoenix-hostnet_n4-data  Removed
+ Volume phoenix-hostnet_n1-data  Removed
+ Volume phoenix-hostnet_n5-data  Removed
+EXIT 0

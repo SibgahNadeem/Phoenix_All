@@ -1,0 +1,7 @@
+mode,rep,K,load_s,writes_during_outage,test,outage_s,time_to_heal_s,target_s,pass,note,t_dead_s,restore_after_dead_s,restore_after_kill_s,rereplication_MB
+local,0,100000,26.2,2433,N3,60,5.3,30,True,single machine; 6 nodes share CPU/disk,,,,
+local,0,100000,25.0,,N4,,,300,True,single machine; 6 nodes share CPU/disk,60.6,7.9,68.5,53.4
+local,1,100000,24.8,2468,N3,60,2.7,30,True,single machine; 6 nodes share CPU/disk,,,,
+local,1,100000,25.2,,N4,,,300,True,single machine; 6 nodes share CPU/disk,60.5,9.4,69.9,54.9
+local,2,100000,25.6,2495,N3,60,2.9,30,True,single machine; 6 nodes share CPU/disk,,,,
+local,2,100000,25.4,,N4,,,300,True,single machine; 6 nodes share CPU/disk,60.0,10.3,70.3,52.6

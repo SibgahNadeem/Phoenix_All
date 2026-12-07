@@ -1,0 +1,7 @@
+rep 0: ops=3876 ok=3876
+rep 1: ops=3918 ok=3918
+rep 2: ops=3996 ok=3996
+rep 3: ops=3863 ok=3862
+rep 4: ops=3892 ok=3892
+wrote /workspace/Phoenix/results/eval/health_timeseries_sim.csv (700 rows)
+wrote /workspace/Phoenix/results/eval/health_events_sim.csv (30 rows)

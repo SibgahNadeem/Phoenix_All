@@ -1,0 +1,7 @@
+2026-11-10T07:52:16Z start eval/x5_rebuild.py --mode local --reps 5 --which all
+2026-11-10T08:45:13Z done .py exit 0
+2026-11-10T08:45:15Z start eval/health_timeseries.py --mode local --reps 5
+2026-11-10T08:57:04Z done .py exit 0
+2026-11-10T08:57:06Z start eval/n5_throughput.py --mode local --reps 5
+2026-11-10T09:05:08Z done .py exit 0
+2026-11-10T09:05:10Z start eval/x1_failure_detection.py --mode local --reps 5

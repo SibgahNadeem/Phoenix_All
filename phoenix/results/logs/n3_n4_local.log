@@ -1,0 +1,12 @@
+{'mode': 'local', 'rep': 0, 'K': 100000, 'load_s': 26.2, 'writes_during_outage': 2433, 'test': 'N3', 'outage_s': 60, 'time_to_heal_s': 5.3, 'target_s': 30, 'pass': True, 'note': 'single machine; 6 nodes share CPU/disk'}
+wrote /workspace/Phoenix/results/eval/n3_n4_local.csv (1 rows)
+{'mode': 'local', 'rep': 0, 'K': 100000, 'load_s': 25.0, 'test': 'N4', 't_dead_s': 60.6, 'restore_after_dead_s': 7.9, 'restore_after_kill_s': 68.5, 'rereplication_MB': 53.4, 'target_s': 300, 'pass': True, 'note': 'single machine; 6 nodes share CPU/disk'}
+wrote /workspace/Phoenix/results/eval/n3_n4_local.csv (2 rows)
+{'mode': 'local', 'rep': 1, 'K': 100000, 'load_s': 24.8, 'writes_during_outage': 2468, 'test': 'N3', 'outage_s': 60, 'time_to_heal_s': 2.7, 'target_s': 30, 'pass': True, 'note': 'single machine; 6 nodes share CPU/disk'}
+wrote /workspace/Phoenix/results/eval/n3_n4_local.csv (3 rows)
+{'mode': 'local', 'rep': 1, 'K': 100000, 'load_s': 25.2, 'test': 'N4', 't_dead_s': 60.5, 'restore_after_dead_s': 9.4, 'restore_after_kill_s': 69.9, 'rereplication_MB': 54.9, 'target_s': 300, 'pass': True, 'note': 'single machine; 6 nodes share CPU/disk'}
+wrote /workspace/Phoenix/results/eval/n3_n4_local.csv (4 rows)
+{'mode': 'local', 'rep': 2, 'K': 100000, 'load_s': 25.6, 'writes_during_outage': 2495, 'test': 'N3', 'outage_s': 60, 'time_to_heal_s': 2.9, 'target_s': 30, 'pass': True, 'note': 'single machine; 6 nodes share CPU/disk'}
+wrote /workspace/Phoenix/results/eval/n3_n4_local.csv (5 rows)
+{'mode': 'local', 'rep': 2, 'K': 100000, 'load_s': 25.4, 'test': 'N4', 't_dead_s': 60.0, 'restore_after_dead_s': 10.3, 'restore_after_kill_s': 70.3, 'rereplication_MB': 52.6, 'target_s': 300, 'pass': True, 'note': 'single machine; 6 nodes share CPU/disk'}
+wrote /workspace/Phoenix/results/eval/n3_n4_local.csv (6 rows)

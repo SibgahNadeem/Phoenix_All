@@ -1,0 +1,90 @@
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 74, 'p_stale': 0.9867, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 71, 'p_stale': 0.9467, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 56, 'p_stale': 0.7467, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 29, 'p_stale': 0.3867, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 1, 'p_stale': 0.0133, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 0}
+wrote /workspace/Phoenix/results/eval/x6_staleness_sim.csv (96 rows)
+wrote /workspace/Phoenix/results/eval/x6_staleness_recovery_sim.csv (16 rows)
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 60, 'p_stale': 0.8, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 41, 'p_stale': 0.5467, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 13, 'p_stale': 0.1733, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 1}
+wrote /workspace/Phoenix/results/eval/x6_staleness_sim.csv (192 rows)
+wrote /workspace/Phoenix/results/eval/x6_staleness_recovery_sim.csv (32 rows)
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 73, 'p_stale': 0.9733, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 65, 'p_stale': 0.8667, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 49, 'p_stale': 0.6533, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 7, 'p_stale': 0.0933, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 2}
+wrote /workspace/Phoenix/results/eval/x6_staleness_sim.csv (288 rows)
+wrote /workspace/Phoenix/results/eval/x6_staleness_recovery_sim.csv (48 rows)
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 72, 'p_stale': 0.96, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 62, 'p_stale': 0.8267, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 47, 'p_stale': 0.6267, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 10, 'p_stale': 0.1333, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 3}
+wrote /workspace/Phoenix/results/eval/x6_staleness_sim.csv (384 rows)
+wrote /workspace/Phoenix/results/eval/x6_staleness_recovery_sim.csv (64 rows)
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'sloppy', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 0, 'p_stale': 0.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.25, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 0.5, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 1.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 2.0, 'reads': 75, 'stale': 75, 'p_stale': 1.0, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 5.0, 'reads': 75, 'stale': 58, 'p_stale': 0.7733, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 10.0, 'reads': 75, 'stale': 33, 'p_stale': 0.44, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+{'part': 'recovery', 'R': 1, 'W': 2, 'quorum': 'strict', 't_since_restart_s': 15.0, 'reads': 75, 'stale': 4, 'p_stale': 0.0533, 'writes_acked': 600, 'writes_tried': 600, 'mode': 'sim', 'rep': 4}
+wrote /workspace/Phoenix/results/eval/x6_staleness_sim.csv (480 rows)
+wrote /workspace/Phoenix/results/eval/x6_staleness_recovery_sim.csv (80 rows)

@@ -1,0 +1,88 @@
+# Single machine with host networking (Linux only). Ports 7001-7006 and 8080 on 127.0.0.1.
+#   docker compose -f deploy/compose.single-hostnet.yml up -d
+name: phoenix-hostnet
+x-node: &node
+  image: phoenix/node:latest
+  build: { context: .., target: node }
+  cap_add: ["NET_ADMIN"]      # tc / iptables fault injection inside the container
+  restart: "no"               # crashes must stay crashed during experiments
+  network_mode: host
+  environment:
+    SEEDS: "127.0.0.1:7001,127.0.0.1:7004"
+    N: "${N:-3}"
+    R: "${R:-2}"
+    W: "${W:-2}"
+    V: "${V:-64}"
+    PHOENIX_T_GOSSIP: "${PHOENIX_T_GOSSIP:-0.5}"
+    PHOENIX_GOSSIP_K: "${PHOENIX_GOSSIP_K:-2}"
+    PHOENIX_T_SUSPECT: "${PHOENIX_T_SUSPECT:-3}"
+    PHOENIX_T_DEAD: "${PHOENIX_T_DEAD:-60}"
+    PHOENIX_T_RPC: "${PHOENIX_T_RPC:-1.0}"
+    PHOENIX_T_AE: "${PHOENIX_T_AE:-10}"
+    PHOENIX_MERKLE_DEPTH: "${PHOENIX_MERKLE_DEPTH:-10}"
+    PHOENIX_T_HINT: "${PHOENIX_T_HINT:-1}"
+    PHOENIX_T_HANDOFF_GC: "${PHOENIX_T_HANDOFF_GC:-5}"
+    PHOENIX_T_GC: "${PHOENIX_T_GC:-600}"
+    PHOENIX_TOMBSTONE_POLICY: "${PHOENIX_TOMBSTONE_POLICY:-safe}"
+    PHOENIX_T_HEALTH: "${PHOENIX_T_HEALTH:-2}"
+    PHOENIX_THROTTLE: "${PHOENIX_THROTTLE:-true}"
+    PHOENIX_RATE_HINTS: "${PHOENIX_RATE_HINTS:-8000000}"
+    PHOENIX_RATE_ANTIENTROPY: "${PHOENIX_RATE_ANTIENTROPY:-8000000}"
+    PHOENIX_RATE_REREPLICATION: "${PHOENIX_RATE_REREPLICATION:-8000000}"
+    PHOENIX_REPAIR_PRIORITY: "${PHOENIX_REPAIR_PRIORITY:-true}"
+    PHOENIX_CRDT_MERGE: "${PHOENIX_CRDT_MERGE:-true}"
+    PHOENIX_SECRET: "${PHOENIX_SECRET:-}"
+    PHOENIX_SQLITE_SYNC: "${PHOENIX_SQLITE_SYNC:-FULL}"
+
+services:
+  n1:
+    <<: *node
+    command: ["--id=n1", "--zone=A", "--listen=0.0.0.0:7001", "--advertise=127.0.0.1:7001", "--data=/data"]
+    volumes: ["n1-data:/data"]
+  n2:
+    <<: *node
+    command: ["--id=n2", "--zone=A", "--listen=0.0.0.0:7002", "--advertise=127.0.0.1:7002", "--data=/data"]
+    volumes: ["n2-data:/data"]
+  n3:
+    <<: *node
+    command: ["--id=n3", "--zone=A", "--listen=0.0.0.0:7003", "--advertise=127.0.0.1:7003", "--data=/data"]
+    volumes: ["n3-data:/data"]
+  n4:
+    <<: *node
+    command: ["--id=n4", "--zone=B", "--listen=0.0.0.0:7004", "--advertise=127.0.0.1:7004", "--data=/data"]
+    volumes: ["n4-data:/data"]
+  n5:
+    <<: *node
+    command: ["--id=n5", "--zone=B", "--listen=0.0.0.0:7005", "--advertise=127.0.0.1:7005", "--data=/data"]
+    volumes: ["n5-data:/data"]
+  n6:
+    <<: *node
+    command: ["--id=n6", "--zone=B", "--listen=0.0.0.0:7006", "--advertise=127.0.0.1:7006", "--data=/data"]
+    volumes: ["n6-data:/data"]
+  dashboard:
+    image: phoenix/dashboard:latest
+    build: { context: .., target: dashboard }
+    restart: "no"
+    network_mode: host
+    environment: ["SEEDS=127.0.0.1:7001,127.0.0.1:7004", "DASHBOARD_LISTEN=0.0.0.0:8080"]
+  workload-gen:
+    image: phoenix/tools:latest
+    build: { context: .., target: tools }
+    restart: "no"
+    network_mode: host
+    profiles: ["tools"]
+    volumes: ["../results/single-hostnet:/results"]
+    command: ["phoenix.workload_cli", "cart", "--seeds=127.0.0.1:7001,127.0.0.1:7004",
+              "--duration=${WORKLOAD_DURATION:-120}", "--rate=${WORKLOAD_RATE:-5}",
+              "--clients-per-zone=${WORKLOAD_CLIENTS_PER_ZONE:-4}", "--keys=${WORKLOAD_KEYS:-200}",
+              "--seed=${WORKLOAD_SEED:-1}", "--history=/results/history.jsonl"]
+  healing-checker:
+    image: phoenix/tools:latest
+    restart: "no"
+    network_mode: host
+    profiles: ["tools"]
+    volumes: ["../results/single-hostnet:/results"]
+    command: ["phoenix.checker_cli", "--seeds=127.0.0.1:7001,127.0.0.1:7004", "--history=/results/history.jsonl",
+              "--bound=${HEAL_BOUND:-60}", "--out=/results/checker.json"]
+
+volumes: { n1-data: {}, n2-data: {}, n3-data: {}, n4-data: {}, n5-data: {}, n6-data: {} }

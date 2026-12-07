@@ -1,0 +1,24 @@
+cart workload: 8 clients over zones ['A', 'B'], 5.0 ops/s each, 100.0s
+t=   5.0s ops(last 5s)=197 ok=197
+t=  10.0s ops(last 5s)=207 ok=207
+t=  15.0s ops(last 5s)=188 ok=187
+t=  20.0s ops(last 5s)=208 ok=173
+t=  25.0s ops(last 5s)=198 ok=198
+t=  30.0s ops(last 5s)=204 ok=204
+t=  35.0s ops(last 5s)=228 ok=228
+t=  40.0s ops(last 5s)=179 ok=179
+t=  45.0s ops(last 5s)=208 ok=208
+t=  50.0s ops(last 5s)=205 ok=205
+t=  55.0s ops(last 5s)=211 ok=211
+t=  60.0s ops(last 5s)=110 ok=110
+t=  65.0s ops(last 5s)=177 ok=177
+t=  70.0s ops(last 5s)=211 ok=211
+t=  75.0s ops(last 5s)=205 ok=205
+t=  80.0s ops(last 5s)=194 ok=194
+t=  85.0s ops(last 5s)=99 ok=99
+t=  90.0s ops(last 5s)=205 ok=205
+t=  95.0s ops(last 5s)=198 ok=198
+t= 100.0s ops(last 5s)=192 ok=192
+t= 105.0s ops(last 5s)=0 ok=0
+availability: {"A:reads": [1.0, 1541], "A:writes": [1.0, 395], "B:reads": [0.9809711286089239, 1524], "B:writes": [0.9808219178082191, 365]}
+history written to /results/history.jsonl (t_stop=1794296094.614)

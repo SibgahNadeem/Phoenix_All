@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=7
+pytest-timeout>=2
+matplotlib>=3.5
+numpy>=1.21

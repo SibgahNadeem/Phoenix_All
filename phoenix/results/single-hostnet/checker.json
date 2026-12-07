@@ -1,0 +1,48 @@
+{
+ "run": "deployment",
+ "ops": 3825,
+ "acked_puts": 702,
+ "deletes": 51,
+ "availability": {
+  "A:reads": [
+   1.0,
+   1541
+  ],
+  "A:writes": [
+   1.0,
+   395
+  ],
+  "B:reads": [
+   0.9809711286089239,
+   1524
+  ],
+  "B:writes": [
+   0.9808219178082191,
+   365
+  ]
+ },
+ "time_to_heal": 0.709620475769043,
+ "heal_bound": 60.0,
+ "repair_bytes": {
+  "hints": 38955,
+  "readrepair": 20924,
+  "antientropy": 265736,
+  "rereplication": 138411,
+  "handoff": 128702
+ },
+ "C1_lost_writes": 0,
+ "C2_silent_drops": 0,
+ "C3_diverged_keys": 0,
+ "C4_underreplicated": 0,
+ "C4_orphan_copies": 0,
+ "C5_single_zone_keys": 0,
+ "C6_resurrected": 0,
+ "C8_ok": true,
+ "result": "PASS",
+ "lost_examples": [],
+ "resurrected_examples": [],
+ "diverged_examples": [],
+ "under_examples": [],
+ "keys": 100,
+ "excused_by_tombstone_gc": 0
+}

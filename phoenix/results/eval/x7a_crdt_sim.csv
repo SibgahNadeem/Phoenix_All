@@ -1,0 +1,11 @@
+approach,acked_adds,acked_removes,lost_adds,resurrected_removes,acked_increments,final_counter,lost_increments,max_siblings_seen_by_clients,final_siblings_max,converge_s,mode,rep
+crdt,546,200,0,0,133,133,0,n/a (server merges),1,0.0,sim,0
+siblings,528,193,0,70,118,92,26,2,1,0.0,sim,0
+crdt,594,173,0,0,112,112,0,n/a (server merges),1,0.0,sim,1
+siblings,583,175,0,62,114,91,23,2,1,0.0,sim,1
+crdt,546,219,0,0,114,114,0,n/a (server merges),1,0.0,sim,2
+siblings,547,218,0,65,118,95,23,2,1,0.0,sim,2
+crdt,559,165,0,0,143,143,0,n/a (server merges),1,0.0,sim,3
+siblings,551,169,0,49,138,107,31,3,1,0.0,sim,3
+crdt,556,188,0,0,144,144,0,n/a (server merges),1,0.0,sim,4
+siblings,533,193,0,53,153,123,30,2,1,0.0,sim,4

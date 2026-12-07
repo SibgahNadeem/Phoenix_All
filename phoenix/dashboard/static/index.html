@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phoenix — Kill &amp; Heal dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0f1420; --panel:#171e2e; --ink:#e6ebf5; --mut:#8b95ab; --ok:#2ecc71; --warn:#f1c40f; --bad:#e74c3c; --gray:#5b6478; --acc:#5dade2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 22px; display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #222b3f; }
+  header h1 { margin:0; font-size:20px; } header span { color:var(--mut); font-size:13px; }
+  main { display:grid; grid-template-columns: 360px 1fr 1fr; gap:14px; padding:14px; }
+  .panel { background:var(--panel); border-radius:10px; padding:14px; }
+  .panel h2 { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); }
+  .meter { font-size:56px; font-weight:700; line-height:1; }
+  .bar { height:14px; border-radius:7px; background:#263049; overflow:hidden; margin:10px 0; display:flex; }
+  .bar div { height:100%; }
+  .kv { display:grid; grid-template-columns: 1fr auto; gap:4px 10px; font-size:14px; }
+  .zones { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  .zone h3 { margin:0 0 6px; font-size:14px; }
+  .node { border-radius:8px; padding:8px 10px; margin-bottom:6px; background:#1f2840; border-left:6px solid var(--gray); font-size:13px; }
+  .node b { font-size:15px; } .node .m { color:var(--mut); }
+  .ALIVE { border-color: var(--ok); } .SUSPECT { border-color: var(--warn); } .DEAD { border-color: var(--bad); } .UNKNOWN { border-color: var(--gray); }
+  svg text { fill: var(--mut); font-size: 11px; }
+  #timeline { max-height: 300px; overflow:auto; font-size:12px; font-family: ui-monospace, Menlo, monospace; }
+  #timeline div { padding:2px 0; border-bottom:1px solid #222b3f; }
+  .wide { grid-column: span 2; }
+  .legend span { display:inline-block; margin-right:10px; font-size:12px; color:var(--mut); }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+</style>
+</head>
+<body>
+<header><h1>Phoenix</h1><span>self-healing replicated record store · dashboard polls every node's /health every second</span><span id="clock"></span></header>
+<main>
+  <section class="panel">
+    <h2>Replication-health meter</h2>
+    <div class="meter" id="pct">–</div>
+    <div class="bar"><div id="b-full" style="background:var(--ok)"></div><div id="b-div" style="background:var(--bad)"></div><div id="b-under" style="background:var(--warn)"></div></div>
+    <div class="kv">
+      <span>fully replicated</span><b id="full">–</b>
+      <span>under-replicated (&lt; N live replicas)</span><b id="under">–</b>
+      <span>diverged (replicas disagree)</span><b id="div">–</b>
+      <span>pending hints</span><b id="hints">–</b>
+      <span>nodes reachable</span><b id="up">–</b>
+    </div>
+    <h2 style="margin-top:16px">Ring (tokens coloured by node)</h2>
+    <svg id="ring" width="330" height="330"></svg>
+    <div class="legend" id="ringlegend"></div>
+  </section>
+  <section class="panel">
+    <h2>Nodes per computer (zone)</h2>
+    <div class="zones" id="zones"></div>
+    <h2 style="margin-top:14px">Pending hints per target</h2>
+    <div id="hintlist" class="kv"></div>
+  </section>
+  <section class="panel">
+    <h2>Repair traffic per mechanism (bytes/s, last 10 min)</h2>
+    <svg id="repairchart" width="100%" height="200"></svg>
+    <div class="legend" id="replegend"></div>
+    <h2 style="margin-top:14px">Repair bytes total</h2>
+    <div id="repairtot" class="kv"></div>
+  </section>
+  <section class="panel wide">
+    <h2>Health over time: % fully replicated (green), under-replicated (yellow) and diverged (red) keys — fault events marked</h2>
+    <svg id="healthchart" width="100%" height="240"></svg>
+  </section>
+  <section class="panel">
+    <h2>Fault timeline</h2>
+    <div id="timeline"></div>
+  </section>
+</main>
+<script>
+const COLORS = ["#5dade2","#af7ac5","#48c9b0","#f5b041","#ec7063","#58d68d","#f4d03f","#85929e"];
+const MECH = {hints:"#5dade2", readrepair:"#af7ac5", antientropy:"#48c9b0", rereplication:"#f5b041", handoff:"#ec7063"};
+const $ = id => document.getElementById(id);
+const fmtB = b => b > 1e6 ? (b/1e6).toFixed(1)+" MB" : b > 1e3 ? (b/1e3).toFixed(1)+" kB" : b+" B";
+function el(tag, attrs, parent) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function drawRing(st) {
+  const svg = $("ring"); svg.innerHTML = "";
+  if (!st.ring) return;
+  const names = Object.keys(st.ring.nodes).sort();
+  const cx = 165, cy = 165, R = 130;
+  el("circle", {cx, cy, r:R, fill:"none", stroke:"#2b3550", "stroke-width":18}, svg);
+  for (const [tok, owner] of st.ring.tokens) {
+    const a = parseInt(tok.slice(0, 8), 16) / 4294967296 * 2 * Math.PI - Math.PI/2;
+    const nd = st.nodes[owner] || {};
+    const col = COLORS[names.indexOf(owner) % COLORS.length];
+    const op = nd.reachable ? 1 : 0.25;
+    el("line", {x1: cx + (R-9)*Math.cos(a), y1: cy + (R-9)*Math.sin(a), x2: cx + (R+9)*Math.cos(a), y2: cy + (R+9)*Math.sin(a),
+                stroke: col, "stroke-width": 2, opacity: op}, svg);
+  }
+  const zA = names.filter(n => st.ring.nodes[n] === "A"), zB = names.filter(n => st.ring.nodes[n] !== "A");
+  el("text", {x: cx, y: cy - 8, "text-anchor":"middle"}, svg).textContent = "zone A: " + zA.join(" ");
+  el("text", {x: cx, y: cy + 12, "text-anchor":"middle"}, svg).textContent = "zone B: " + zB.join(" ");
+  $("ringlegend").innerHTML = names.map((n,i) => `<span><i class="sw" style="background:${COLORS[i%COLORS.length]}"></i>${n} (${st.ring.nodes[n]})${(st.nodes[n]||{}).reachable ? "" : " ✖"}</span>`).join("");
+}
+
+function drawZones(st) {
+  const byZone = {};
+  for (const [n, v] of Object.entries(st.nodes)) (byZone[v.zone || "?"] = byZone[v.zone || "?"] || []).push([n, v]);
+  $("zones").innerHTML = Object.keys(byZone).sort().map(z => `<div class="zone"><h3>Computer / zone ${z}</h3>` +
+    byZone[z].map(([n, v]) => {
+      const s = v.reachable ? (v.view_state === "ALIVE" ? "ALIVE" : v.view_state) : v.view_state;
+      return `<div class="node ${s}"><b>${n}</b> <span class="m">${v.addr}</span><br>state: <b>${s}</b>${v.reachable ? "" : " (unreachable from dashboard)"}<br>` +
+             `<span class="m">keys ${v.keys ?? "–"} · inc ${v.incarnation ?? "–"}${v.latency_ms && v.latency_ms.get_p99 != null ? " · get p99 " + v.latency_ms.get_p99 + " ms" : ""}</span></div>`;
+    }).join("") + `</div>`).join("");
+  const hp = {};
+  for (const v of Object.values(st.nodes)) for (const [t, c] of Object.entries(v.hints_pending || {})) hp[t] = (hp[t] || 0) + c;
+  $("hintlist").innerHTML = Object.keys(hp).length ? Object.entries(hp).map(([t, c]) => `<span>for ${t}</span><b>${c}</b>`).join("") : "<span>none</span><b>0</b>";
+}
+
+function series(svg, pts, opts) {
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 200, pad = 36;
+  const t0 = opts.t0, t1 = opts.t1;
+  const x = t => pad + (t - t0) / Math.max(1, t1 - t0) * (W - pad - 10);
+  const y = v => H - 22 - v / opts.ymax * (H - 34);
+  let d = ""; pts.forEach((p, i) => d += (i ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1));
+  el("path", {d, fill:"none", stroke: opts.color, "stroke-width": 2}, svg);
+  return {x, y, W, H, pad};
+}
+
+function axes(svg, t0, t1, ymax, unit, W, H, pad) {
+  el("line", {x1: pad, y1: H-22, x2: W-10, y2: H-22, stroke:"#39435c"}, svg);
+  el("line", {x1: pad, y1: 10, x2: pad, y2: H-22, stroke:"#39435c"}, svg);
+  el("text", {x: 2, y: 16}, svg).textContent = ymax.toFixed(0) + unit;
+  el("text", {x: 2, y: H-24}, svg).textContent = "0";
+  el("text", {x: W - 120, y: H - 6}, svg).textContent = "time (last " + Math.round((t1-t0)/60) + " min)";
+}
+
+function drawHealth(st) {
+  const svg = $("healthchart"); svg.innerHTML = "";
+  const h = st.history; if (h.length < 2) return;
+  const t1 = h[h.length-1].t, t0 = Math.max(h[0].t, t1 - 600);
+  const hh = h.filter(p => p.t >= t0);
+  const maxK = Math.max(1, ...hh.map(p => Math.max(p.under, p.diverged)));
+  const g = series(svg, hh.map(p => [p.t, p.pct]), {t0, t1, ymax: 100, color: "#2ecc71"});
+  series(svg, hh.map(p => [p.t, p.under / maxK * 100]), {t0, t1, ymax: 100, color: "#f1c40f"});
+  series(svg, hh.map(p => [p.t, p.diverged / maxK * 100]), {t0, t1, ymax: 100, color: "#e74c3c"});
+  axes(svg, t0, t1, 100, "%", g.W, g.H, g.pad);
+  el("text", {x: g.W - 220, y: 16}, svg).textContent = `keys: right scale max ${maxK}`;
+  for (const e of st.events) {
+    if (e.t < t0) continue;
+    const X = g.x(e.t);
+    el("line", {x1: X, y1: 10, x2: X, y2: g.H - 22, stroke: e.source === "chaos" ? "#ffffff" : "#5b6478", "stroke-dasharray": "3,3", opacity: e.source === "chaos" ? 0.8 : 0.35}, svg);
+    if (e.source === "chaos") el("text", {x: X + 3, y: 24, transform: `rotate(90 ${X+3} 24)`}, svg).textContent = e.kind + " " + e.detail;
+  }
+}
+
+function drawRepair(st) {
+  const svg = $("repairchart"); svg.innerHTML = "";
+  const h = st.history; if (h.length < 3) return;
+  const t1 = h[h.length-1].t, t0 = Math.max(h[0].t, t1 - 600);
+  const hh = h.filter(p => p.t >= t0);
+  const rates = {};
+  for (const m of Object.keys(MECH)) rates[m] = [];
+  for (let i = 1; i < hh.length; i++) {
+    const dt = Math.max(0.1, hh[i].t - hh[i-1].t);
+    for (const m of Object.keys(MECH)) rates[m].push([hh[i].t, Math.max(0, ((hh[i].repair[m]||0) - (hh[i-1].repair[m]||0)) / dt)]);
+  }
+  const ymax = Math.max(1000, ...Object.values(rates).flat().map(p => p[1]));
+  let g;
+  for (const m of Object.keys(MECH)) g = series(svg, rates[m], {t0, t1, ymax, color: MECH[m]});
+  axes(svg, t0, t1, ymax / 1000, " kB/s", g.W, g.H, g.pad);
+  $("replegend").innerHTML = Object.entries(MECH).map(([m, c]) => `<span><i class="sw" style="background:${c}"></i>${m}</span>`).join("");
+  const last = h[h.length-1].repair;
+  $("repairtot").innerHTML = Object.keys(MECH).map(m => `<span>${m}</span><b>${fmtB(last[m]||0)}</b>`).join("");
+}
+
+async function tick() {
+  try {
+    const st = await (await fetch("/api/state")).json();
+    const last = st.history[st.history.length - 1];
+    if (last) {
+      const tot = last.fully + last.under + last.diverged;
+      $("pct").textContent = last.pct.toFixed(1) + "%";
+      $("pct").style.color = last.pct >= 99.99 ? "var(--ok)" : last.pct > 90 ? "var(--warn)" : "var(--bad)";
+      $("full").textContent = last.fully; $("under").textContent = last.under; $("div").textContent = last.diverged;
+      $("hints").textContent = last.hints; $("up").textContent = last.up + " / " + Object.keys(st.nodes).length;
+      $("b-full").style.width = (tot ? 100 * last.fully / tot : 100) + "%";
+      $("b-div").style.width = (tot ? 100 * last.diverged / tot : 0) + "%";
+      $("b-under").style.width = (tot ? 100 * last.under / tot : 0) + "%";
+    }
+    drawRing(st); drawZones(st); drawHealth(st); drawRepair(st);
+    $("timeline").innerHTML = st.events.slice().reverse().slice(0, 150).map(e =>
+      `<div>${new Date(e.t * 1000).toLocaleTimeString()} <b>[${e.source}]</b> ${e.kind} ${e.detail}</div>`).join("");
+    $("clock").textContent = new Date(st.now * 1000).toLocaleTimeString();
+  } catch (e) { $("clock").textContent = "dashboard backend unreachable"; }
+}
+setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>

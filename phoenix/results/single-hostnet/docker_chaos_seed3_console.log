@@ -1,0 +1,23 @@
+2026-11-10T07:33:11.983Z seed=3 chaos_start duration=90s partition=api lossy=api project=phoenix-hostnet
+2026-11-10T07:33:17.001Z seed=3 kill n5
+2026-11-10T07:33:24.064Z seed=3 kill n4
+2026-11-10T07:33:29.128Z seed=3 start n5
+2026-11-10T07:33:36.248Z seed=3 kill n3
+2026-11-10T07:33:45.313Z seed=3 start n3
+2026-11-10T07:33:55.415Z seed=3 kill n3
+2026-11-10T07:34:04.479Z seed=3 partition A|B
+2026-11-10T07:34:14.539Z seed=3 start n3
+2026-11-10T07:34:18.643Z seed=3 heal_partition A|B
+2026-11-10T07:34:18.706Z seed=3 kill n3
+2026-11-10T07:34:29.768Z seed=3 partition A|B
+2026-11-10T07:34:39.825Z seed=3 heal_partition A|B
+2026-11-10T07:34:43.886Z seed=3 start n3
+2026-11-10T07:34:43.990Z seed=3 start n4
+2026-11-10T07:34:44.075Z seed=3 quiet all faults healed; run the healing checker now
+run=deployment  ops=3825  acked_puts=702  deletes=51
+availability: zoneA reads 100.00% writes 100.00% | zoneB reads 98.10% writes 98.08%
+time_to_heal=0.7s  repair_bytes: hints=39.0kB readrepair=20.9kB merkle=0.3MB rereplication=0.1MB handoff=0.1MB
+C1 lost_writes=0  C2 silent_drops=0  C3 diverged_keys=0  C4 underreplicated=0 orphan_copies=0
+C5 single_zone_keys=0  C6 resurrected=0  C8 time_to_heal<=60s: yes
+RESULT: PASS
+EXIT 0

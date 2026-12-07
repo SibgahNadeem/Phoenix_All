@@ -1,0 +1,59 @@
+# Computer A (zone A): n1-n3 + dashboard.
+#   docker compose --env-file deploy/.env -f deploy/compose.zone-a.yml up -d
+name: phoenix
+x-node: &node
+  image: phoenix/node:latest
+  build: { context: .., target: node }
+  cap_add: ["NET_ADMIN"]      # tc / iptables fault injection inside the container
+  restart: "no"               # crashes must stay crashed during experiments
+  environment:
+    SEEDS: "${HOST_A}:7001,${HOST_B}:7004"
+    N: "${N:-3}"
+    R: "${R:-2}"
+    W: "${W:-2}"
+    V: "${V:-64}"
+    PHOENIX_T_GOSSIP: "${PHOENIX_T_GOSSIP:-0.5}"
+    PHOENIX_GOSSIP_K: "${PHOENIX_GOSSIP_K:-2}"
+    PHOENIX_T_SUSPECT: "${PHOENIX_T_SUSPECT:-3}"
+    PHOENIX_T_DEAD: "${PHOENIX_T_DEAD:-60}"
+    PHOENIX_T_RPC: "${PHOENIX_T_RPC:-1.0}"
+    PHOENIX_T_AE: "${PHOENIX_T_AE:-10}"
+    PHOENIX_MERKLE_DEPTH: "${PHOENIX_MERKLE_DEPTH:-10}"
+    PHOENIX_T_HINT: "${PHOENIX_T_HINT:-1}"
+    PHOENIX_T_HANDOFF_GC: "${PHOENIX_T_HANDOFF_GC:-5}"
+    PHOENIX_T_GC: "${PHOENIX_T_GC:-600}"
+    PHOENIX_TOMBSTONE_POLICY: "${PHOENIX_TOMBSTONE_POLICY:-safe}"
+    PHOENIX_T_HEALTH: "${PHOENIX_T_HEALTH:-2}"
+    PHOENIX_THROTTLE: "${PHOENIX_THROTTLE:-true}"
+    PHOENIX_RATE_HINTS: "${PHOENIX_RATE_HINTS:-8000000}"
+    PHOENIX_RATE_ANTIENTROPY: "${PHOENIX_RATE_ANTIENTROPY:-8000000}"
+    PHOENIX_RATE_REREPLICATION: "${PHOENIX_RATE_REREPLICATION:-8000000}"
+    PHOENIX_REPAIR_PRIORITY: "${PHOENIX_REPAIR_PRIORITY:-true}"
+    PHOENIX_CRDT_MERGE: "${PHOENIX_CRDT_MERGE:-true}"
+    PHOENIX_SECRET: "${PHOENIX_SECRET:-}"
+    PHOENIX_SQLITE_SYNC: "${PHOENIX_SQLITE_SYNC:-FULL}"
+
+services:
+  n1:
+    <<: *node
+    command: ["--id=n1", "--zone=A", "--listen=0.0.0.0:7001", "--advertise=${HOST_A}:7001", "--data=/data"]
+    ports: ["7001:7001"]
+    volumes: ["n1-data:/data"]
+  n2:
+    <<: *node
+    command: ["--id=n2", "--zone=A", "--listen=0.0.0.0:7002", "--advertise=${HOST_A}:7002", "--data=/data"]
+    ports: ["7002:7002"]
+    volumes: ["n2-data:/data"]
+  n3:
+    <<: *node
+    command: ["--id=n3", "--zone=A", "--listen=0.0.0.0:7003", "--advertise=${HOST_A}:7003", "--data=/data"]
+    ports: ["7003:7003"]
+    volumes: ["n3-data:/data"]
+  dashboard:
+    image: phoenix/dashboard:latest
+    build: { context: .., target: dashboard }
+    restart: "no"
+    ports: ["8080:8080"]
+    environment: ["SEEDS=${HOST_A}:7001,${HOST_B}:7004", "DASHBOARD_LISTEN=0.0.0.0:8080"]
+
+volumes: { n1-data: {}, n2-data: {}, n3-data: {} }

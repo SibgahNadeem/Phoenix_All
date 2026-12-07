@@ -1,0 +1,4 @@
+
+TestChaosHeal: 200/200 runs PASS (pass rate 100.0%), wall 26s
+time_to_heal (virtual s): median 1.0  p95 4.0  max 11.5
+replay a failed seed with: python -m phoenix.sim.chaos --runs 1 --seed <S>
